@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Five Rings, read together</title>
+<meta name="claude:search" content="A phone-first reading companion for The Book of Five Rings by Miyamoto Musashi. Readers go section by section through plain-language explanations, notes on the original Japanese, and a question for each section, and leave notes for each other. Dark green with cream text and hand-drawn orange rings. Also: book club app, study guide, Go Rin no Sho.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1e18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Five Rings">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<style>
+/* Look follows Cass's portfolio: deep green mesh, cream, one orange, lowercase deco headings. */
+@font-face{font-family:Deco;src:url(fonts/poiret.woff2) format('woff2')}
+@font-face{font-family:Body;src:url(fonts/outfit-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Body;src:url(fonts/outfit.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--cream:#f6e8e2;--orange:#ef8645;--green:#24372a;--deep:#0b1e18;--soft:#cdbfb6;--line:#ef864566;--fs:18px}
+:root.big{--fs:22px}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep);scroll-padding-top:70px}
+body{margin:0;min-height:100vh;color:var(--cream);font:300 var(--fs)/1.6 Body,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(80vw 60vh at 100% 65%,#0b2a24,transparent),radial-gradient(90vw 60vh at 0 10%,#3a2a14aa,transparent),radial-gradient(90vw 70vh at 30% 100%,#1b2114,transparent),var(--deep);background-attachment:fixed}
+h1,h2,h3{font-family:Deco,Body,sans-serif;font-weight:400;-webkit-text-stroke:.6px currentColor;letter-spacing:.03em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,11vw,66px)}h2{font-size:clamp(29px,7.6vw,42px)}h3{font-size:1.45em}
+p{margin:0 0 .8em}a{color:var(--orange)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;min-height:46px;padding:8px 20px}
+button.go{background:var(--orange);border-color:var(--orange);color:#1c1008;font-weight:500}
+button.txt{border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--orange);font-weight:400}
+main{max-width:760px;margin:auto;padding:0 20px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav.top{position:sticky;top:0;z-index:5;background:#0b1e18ee;border-bottom:1px solid #ffffff14}
+nav.top div{max-width:760px;margin:auto;padding:4px 12px;display:flex;gap:2px;align-items:center}
+nav.top button{border:0;padding:8px 9px;font-size:16px}nav.top .sp{flex:1}
+nav.top [aria-current]{color:var(--orange)}
+.banner{background:var(--green);padding:10px 20px;font-size:15px;text-align:center}
+.hero{padding:34px 0 6px}.hero .hi{font-size:1.3em;margin:0}.hero .sub{font-size:1.15em;margin:12px 0 0;max-width:30ch}
+.rings{display:block;width:100%;max-width:600px;margin:8px auto 0;height:auto}
+.rings g{cursor:pointer}.rings path{fill:#ffffff05;stroke:var(--orange);stroke-width:3;stroke-linecap:round}
+.rings g:hover path,.rings g:focus path{fill:#ef864522}.rings g:focus{outline:0}
+.rings .k{font:400 46px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;fill:var(--cream);text-anchor:middle}
+.rings .n{font:400 22px Body,sans-serif;fill:var(--soft);text-anchor:middle}
+section.bar{border-left:1px solid var(--orange);padding-left:20px;margin-top:44px}
+section.bar>h2{margin-bottom:18px}
+.next{display:grid;gap:6px;width:100%;text-align:left;border-radius:22px;background:#24372a99;border:0;padding:18px 22px}
+.next small,.meta{color:var(--soft);font-size:16px}
+.list{list-style:none;margin:0;padding:0}
+.list button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #ffffff1c;padding:13px 0;line-height:1.35}
+.list .t{flex:1}.list .d{color:var(--orange);font-size:15px;white-space:nowrap}
+figure{margin:20px 0 0}figure img{display:block;width:100%;max-height:480px;object-fit:cover;border-radius:18px}
+figure.tall img{object-fit:contain;background:#e9dcc6;max-height:520px}
+figcaption{color:var(--soft);font-size:15px;line-height:1.45;margin-top:8px}
+.head{padding:26px 0 0}.head .jp{font-size:1.15em;margin:10px 0 0}
+.blk{margin-top:30px}.blk h3{color:var(--orange);margin-bottom:8px}.blk p{white-space:pre-line}
+.tr{background:var(--green);border-radius:22px;padding:20px 22px}.tr h3{color:var(--cream)}.tr .kind{color:var(--orange);font-weight:500;margin:4px 0 6px}
+.ask{border:1px solid var(--orange);border-radius:22px;padding:22px}.ask .q{font-size:1.25em;line-height:1.4;margin:0}
+.note{margin-top:14px;border-radius:18px;background:#ffffff0c;padding:14px 18px;overflow-wrap:anywhere}
+.note.dad{background:#ef86451f;box-shadow:inset 0 0 0 1px var(--line)}
+.note b{font-weight:500;color:var(--orange)}.note p{white-space:pre-wrap;margin:4px 0 0}.note .meta{margin-left:8px;font-size:14px}.note button{min-height:44px;font-size:15px}
+textarea{width:100%;min-height:96px;margin-top:14px;background:#00000033;border:1px solid #ffffff33;border-radius:16px;padding:12px 16px;resize:vertical}
+textarea::placeholder{color:#cdbfb6}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.term{border:0;border-radius:0;min-height:0;padding:0;border-bottom:1px dotted var(--orange);display:inline;line-height:inherit}
+.pop{display:block;background:var(--green);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.92em;line-height:1.45}
+dialog{color:var(--cream);background:#12281f;border:1px solid var(--line);border-radius:24px;max-width:460px;width:calc(100% - 32px);padding:26px}
+dialog::backdrop{background:#000a}dialog .who{display:grid;gap:10px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:#1c1008;border-radius:999px;padding:10px 22px;font-size:16px;z-index:9;max-width:90vw}
+.toast:empty{display:none}
+footer{margin-top:54px;color:var(--soft);font-size:16px;border-top:1px solid #ffffff1c;padding-top:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main"><div>
+<button data-go="home" id="nav-home">home</button><button data-go="together" id="nav-together">together</button><button data-go="about" id="nav-about">about</button><span class="sp"></span>
+<button id="size" aria-label="Change text size">A+</button><button id="me" aria-label="Change reader">who?</button>
+</div></nav>
+<div class="banner" id="banner" hidden></div>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="whoDlg"><h2>who's reading?</h2><p style="margin-top:12px">So the others know whose note is whose.</p><div class="who"></div></dialog>
+<dialog id="repDlg"><h2>something off?</h2><p style="margin-top:12px">A typo, a glitch, or something that reads wrong. It goes to John, who looks after this guide.</p>
+<textarea id="repText" aria-label="What is wrong" placeholder="What happened, or what should change?"></textarea>
+<div class="row"><button class="go" id="repSend">Send</button><button id="repCancel">Cancel</button></div></dialog>
+<script src="content.js"></script>
+<script>
+{
+/* ---------- settings ---------- */
+const ENDPOINT = '';                       // Apps Script /exec address. Empty = preview: notes stay on this device.
+const READERS = ['Will','Courtney','Cass'];
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem('fr.'+k)) ?? d}catch{return d}}, set(k,v){try{localStorage.setItem('fr.'+k,JSON.stringify(v))}catch{}}};
+const uid = () => Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const ALL = BOOKS.flatMap(b => b.s.map(s => ({...s, b}))), byId = Object.fromEntries(ALL.map(s => [s.id,s]));
+const code = (location.hash.match(/k=([\w-]+)/)||[])[1] || store.get('code','');
+if (code) store.set('code', code);
+let me = store.get('me',''), data = store.get('data',{notes:[],marks:[]}), queue = store.get('queue',[]), view = store.get('view',['home']), drafts = store.get('drafts',{}), problem = '';
+let toastT; const toast = m => { $('#toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => $('#toast').textContent = '', 2800); };
+const when = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
+
+/* ---------- saving: every change goes in a queue first, so nothing is lost offline ---------- */
+const apply = (d, q) => {
+  if (q.action === 'note' && !d.notes.some(n => n.id === q.id)) d.notes.push({id:q.id, at:q.at, who:q.who, section:q.section, text:q.text});
+  if (q.action === 'mark' && !d.marks.some(m => m.id === q.id)) d.marks.push({id:q.id, who:q.who, section:q.section});
+  if (q.action === 'remove') d.notes = d.notes.filter(n => n.id !== q.id);
+  return d;
+};
+const save = () => { store.set('data',data); store.set('queue',queue); };
+const act = q => { q = {id:uid(), at:new Date().toISOString(), who:me, ...q}; apply(data,q); if (ENDPOINT || q.action === 'report') queue.push(q); save(); sync(); };
+let busy = false;
+const call = async body => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+  try { const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({...body,k:code}),signal:c.signal}); return await r.json(); } finally { clearTimeout(t); }
+};
+const sync = async () => {
+  if (!ENDPOINT || busy) return; busy = true;
+  const before = JSON.stringify(data), was = problem;
+  try {
+    let st;
+    while (queue.length) {
+      st = await call(queue[0]);
+      if (!st.ok) { if (['code'].includes(st.error)) throw st; queue.shift(); st = null; toast('One change could not be saved'); } else queue.shift();
+      save();
+    }
+    st = st || await call({action:'state'}); if (!st.ok) throw st;
+    data = queue.reduce(apply, {notes:st.notes, marks:st.marks}); problem = ''; save();
+  } catch (e) { problem = e && e.error === 'code' ? 'This link is missing its family code. Open the full link John sent.' : 'Offline for now. Your notes are kept on this phone and will send later.'; }
+  busy = false; banner();
+  if ((JSON.stringify(data) !== before || was !== problem) && !/TEXTAREA/.test(document.activeElement.tagName)) draw(true);
+};
+const banner = () => { const b = $('#banner'), m = ENDPOINT ? problem : 'Preview. Notes stay on this device until sharing is switched on.'; b.hidden = !m; b.textContent = m; };
+
+/* ---------- pieces ---------- */
+const read = (who,id) => data.marks.some(m => m.who === who && m.section === id);
+const firsts = id => READERS.filter(r => read(r,id)).map(r => r[0] + (r === 'Courtney' ? 'o' : r === 'Cass' ? 'a' : '')).join(' ');
+const nextFor = () => ALL.find(s => !read(me,s.id)) || ALL[ALL.length-1];
+const order = l => [...l].sort((a,b) => (b.who === 'Will') - (a.who === 'Will') || String(a.at).localeCompare(b.at));
+const noteHTML = (n,link) => `<div class="note${n.who==='Will'?' dad':''}"><b>${esc(n.who)}</b><span class="meta">${esc(when(n.at))}</span>${link&&byId[n.section]?`<br><button class="txt" data-go="section" data-id="${esc(n.section)}">${esc(byId[n.section].h)}</button>`:''}<p>${esc(n.text)}</p>${n.who===me&&!link?`<button class="txt" data-del="${esc(n.id)}">Remove</button>`:''}</div>`;
+const pic = b => b.img ? `<figure class="${b.img==='self'||b.img==='bat'?'tall':''}"><img src="img/${b.img}.jpg" alt="${esc(b.cap)}"><figcaption>${esc(b.cap)}</figcaption></figure>` : '';
+const withTerms = t => { let h = esc(t); for (const k in TERMS) h = h.replace(new RegExp('(^|[^\\w>])('+k+')(?![\\w])'), (m,a,w) => `${a}<button class="term" data-term="${k}">${w}</button>`); return h; };
+const foot = `<footer><button class="txt" data-report>Something off? Tell John</button></footer>`;
+const KIND = {differs:'The Japanese says something different',shade:'A shade of meaning',open:'Open question, compare for yourselves'};
+/* five hand-drawn rings, one per book */
+const ring = (cx,cy,r,seed) => { let p=[]; for(let i=0;i<=13;i++){const a=-1.4+i*Math.PI*2/12.4, w=r+Math.sin(i*2.1+seed)*r*.022+(i>11?r*.05:0); p.push([cx+Math.cos(a)*w,cy+Math.sin(a)*w]);} let d=`M${p[0]}`; for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2]; d+=`Q${p[i]} ${m}`;} return d.replace(/(\d+\.\d)\d+/g,'$1'); };
+const RINGS = [[105,100],[300,96],[495,100],[200,258],[400,258]];
+const rings = () => `<svg class="rings" viewBox="0 0 600 356" role="group" aria-label="The five books">${BOOKS.filter(b=>b.short).map((b,i)=>{const [x,y]=RINGS[i],n=b.s.filter(s=>read(me,s.id)).length;return `<g role="button" tabindex="0" data-go="book" data-id="${b.id}" aria-label="${b.name}, ${n} of ${b.s.length} read"><path d="${ring(x,y,84,i*1.7)}"/><text class="k" x="${x}" y="${y+4}">${b.jp}</text><text class="n" x="${x}" y="${y+38}">${b.short.toLowerCase()} ${n}/${b.s.length}</text></g>`}).join('')}</svg>`;
+
+/* ---------- views ---------- */
+const V = {
+home(){ const n = nextFor(), recent = [...data.notes].sort((a,b)=>String(b.at).localeCompare(a.at)).slice(0,3);
+ return `<header class="hero"><p class="hi">hi ${esc((me||'there').toLowerCase())}, this is</p><h1>five rings</h1><p class="sub">A companion for reading Musashi's book together: Will, Courtney and Cass.</p></header>${rings()}
+ <section class="bar"><h2>pick up here</h2><button class="next" data-go="section" data-id="${n.id}"><small>${esc(n.b.name)}</small><span>${esc(n.h)}</span></button>
+ ${n.b.id==='start'?'':'<div class="row"><button data-go="book" data-id="start">Before you begin</button></div>'}</section>
+ <section class="bar"><h2>lately</h2>${recent.length?recent.map(x=>noteHTML(x,true)).join(''):'<p>No notes yet. The first one is the hardest. Answer any question, in one line if you like.</p>'}</section>
+ <section class="bar"><h2>how to read</h2><p>Read a section in the book first. Then open it here. Musashi's own advice is to go slowly and not take anyone's word for it, and that includes this guide.</p><p>One book, then one get-together. Five in all, at whatever pace suits you.</p></section>${foot}`; },
+book(id){ const b = BOOKS.find(x=>x.id===id)||BOOKS[0];
+ return `<header class="head"><h1>${esc(b.name.toLowerCase())}</h1><p class="jp">${b.jp}${b.read?` <span class="meta">${b.read}</span>`:''}</p><p class="meta">Starts on page ${b.page} of your book</p><p>${esc(b.intro)}</p></header>${pic(b)}
+ <section class="bar"><h2>sections</h2><ul class="list">${b.s.map(s=>`<li><button data-go="section" data-id="${s.id}"><span class="t">${esc(s.h)}</span><span class="d">${esc(firsts(s.id))}</span></button></li>`).join('')}</ul></section>
+ <section class="bar"><h2>when you meet</h2><p>For the get-together after this part.</p>${b.meet.map(m=>`<div class="note"><p style="margin:0">${esc(m)}</p></div>`).join('')}</section>${foot}`; },
+section(id){ const s = byId[id]||ALL[0], i = ALL.findIndex(x=>x.id===s.id), p = ALL[i-1], n = ALL[i+1], notes = order(data.notes.filter(x=>x.section===s.id));
+ return `<header class="head"><button class="txt" data-go="book" data-id="${s.b.id}">${esc(s.b.name)}</button><h2>${esc(s.h)}</h2>${s.jp?`<p class="jp">${esc(s.jp)}</p>`:''}</header>
+ <div class="blk"><h3>${s.b.id==='start'&&s.id!=='preface'?'background':'what musashi says'}</h3><p>${withTerms(s.says)}</p></div>
+ <div class="blk"><h3>one way to read it</h3><p>${esc(s.means)}</p></div>
+ <div class="blk"><h3>off the battlefield</h3><p>${esc(s.life)}</p></div>
+ ${s.tr?`<div class="blk tr"><h3>from the japanese</h3><p class="kind">${KIND[s.tr[0]]}</p><p style="margin:0">${esc(s.tr[1])}</p></div>`:''}
+ <div class="blk ask"><p class="q">${esc(s.ask)}</p>${notes.map(x=>noteHTML(x)).join('')}
+ <textarea id="noteText" aria-label="Your answer or note" placeholder="${me==='Will'?'Your answer goes first here':'Your answer, or a note for the others'}">${esc(drafts[s.id]||'')}</textarea>
+ <div class="row"><button class="go" data-note="${s.id}">Share with the others</button><button data-deep="${s.id}">Ask an AI deeper</button></div></div>
+ <div class="row" style="margin-top:22px">${read(me,s.id)?`<span class="meta">You have read this one.</span>`:`<button data-mark="${s.id}">Mark as read</button>`}</div>
+ <div class="pager">${p?`<button data-go="section" data-id="${p.id}">Previous</button>`:'<span></span>'}${n?`<button data-go="section" data-id="${n.id}">Next</button>`:'<span></span>'}</div>${foot}`; },
+together(){ const list = [...data.notes].sort((a,b)=>String(b.at).localeCompare(a.at));
+ return `<header class="head"><h1>together</h1><p style="margin-top:14px">Everything the three of you have written, newest first.</p></header>
+ <section class="bar"><h2>where everyone is</h2>${READERS.map(r=>`<p style="margin:0 0 6px"><b style="font-weight:500">${r}</b> <span class="meta">${ALL.filter(s=>read(r,s.id)).length} of ${ALL.length} sections</span></p>`).join('')}</section>
+ <section class="bar"><h2>notes</h2>${list.length?list.map(x=>noteHTML(x,true)).join(''):'<p>Nothing yet.</p>'}</section>${foot}`; },
+about(){ const c = k => ALL.filter(s=>s.tr&&s.tr[0]===k);
+ const L = (k,t) => `<section class="bar"><h2>${t}</h2><ul class="list">${c(k).map(s=>`<li><button data-go="section" data-id="${s.id}"><span class="t">${esc(s.h)}</span><span class="d jp">${esc(s.jp)}</span></button></li>`).join('')}</ul></section>`;
+ return `<header class="head"><h1>about this guide</h1></header>
+ <div class="blk"><p>Your book is Victor Harris's English translation. Section names here match his, so you can find your place. Musashi's meaning here is taken from the Japanese text, not from Harris, and explained in plain words. The guide does not reprint the translation. Keep the book beside you.</p>
+ <p>The explanations were written by Claude, an AI. The parts called "one way to read it" and "off the battlefield" are interpretation. So are the choices in "from the japanese": no human scholar has checked them. Argue with them.</p>
+ <p>The Japanese was read in a 1915 printed edition. Musashi's handwritten original is lost, and the surviving copies differ in places.</p>
+ <p>Is it a Zen book? Many readers feel Zen in it. Musashi himself says he borrows no old sayings from Buddhism. This guide points out where the echo is strong and leaves the rest to you.</p></div>
+ ${L('differs','where the japanese differs')}${L('open','open questions')}${L('shade','shades of meaning')}
+ <section class="bar"><h2>pictures and sources</h2><p>Old Japanese paintings and woodblock prints, all in the public domain, from Wikimedia Commons. They are not the pictures from your edition.</p><p>Japanese text: Bujutsu Sōsho (1915), National Diet Library of Japan, read at <a href="https://miyamoto-musashi.org/ja/genten/gorin/" target="_blank" rel="noopener">miyamoto-musashi.org</a>.</p><p>The look borrows from Cass's portfolio.</p></section>${foot}`; }
+};
+const draw = keep => { banner(); const [v,id] = view; app.innerHTML = (V[v]||V.home)(id); $('#me').textContent = me ? me.toLowerCase() : 'who?';
+ for (const k of ['home','together','about']) $('#nav-'+k).toggleAttribute('aria-current', k===v); if (!keep) scrollTo(0,0); };
+const go = (v,id) => { view = [v,id]; store.set('view',view); history.pushState({view},''); draw(); };
+addEventListener('popstate', e => { view = e.state?.view || ['home']; store.set('view',view); draw(); });
+
+/* ---------- actions ---------- */
+const askWho = then => { const d = $('#whoDlg'), w = d.querySelector('.who'); w.innerHTML = READERS.map(r=>`<button data-r="${r}">${r}</button>`).join(''); w.onclick = e => { const r = e.target.dataset.r; if (!r) return; me = r; store.set('me',r); d.close(); draw(true); then && then(); }; d.showModal(); };
+const need = f => me ? f() : askWho(f);
+const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok; } };
+const onAct = async e => {
+ const t = e.target.closest('[data-go],[data-note],[data-mark],[data-del],[data-deep],[data-term],[data-report]'); if (!t) return; const d = t.dataset;
+ if (d.go) go(d.go, d.id);
+ else if (d.note) { const x = $('#noteText'), txt = x.value.trim(); if (!txt) { x.focus(); return; } need(() => { act({action:'note',section:d.note,text:txt}); delete drafts[d.note]; store.set('drafts',drafts); draw(true); toast(ENDPOINT?'Shared':'Saved on this device'); }); }
+ else if (d.mark) need(() => { if (!read(me,d.mark)) act({action:'mark',section:d.mark}); const i = ALL.findIndex(s=>s.id===d.mark); ALL[i+1] ? go('section',ALL[i+1].id) : draw(true); });
+ else if (d.del) { act({action:'remove',id:d.del}); draw(true); }
+ else if (d.term) { const box = t.closest('.blk'), n = box.querySelector(`.pop[data-t="${d.term}"]`); if (n) n.remove(); else { const p = document.createElement('div'); p.className = 'pop'; p.dataset.t = d.term; p.textContent = d.term+': '+TERMS[d.term]; box.append(p); } }
+ else if (d.deep) { const s = byId[d.deep], ok = await copy(`I am reading The Book of Five Rings by Miyamoto Musashi (the Victor Harris translation) with my family. We are on "${s.h}" in ${s.b.name}${s.jp?` (Japanese heading: ${s.jp})`:''}.\n\nOur guide sums it up like this: ${s.says}\n\nHelp me go deeper. Start from what the Japanese text says, tell me where translators disagree, separate what Musashi wrote from later interpretation, and say when you are not sure. Then ask me one good question. What I want to know is: `); toast(ok?'Copied. Paste it into any AI and add your question':'Copying is blocked here'); }
+ else if ('report' in d) need(() => $('#repDlg').showModal());
+};
+document.addEventListener('click', onAct);
+app.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.matches('g[data-go]')) { e.preventDefault(); onAct(e); } });
+app.addEventListener('input', e => { if (e.target.id==='noteText') { drafts[view[1]] = e.target.value; store.set('drafts',drafts); } });
+$('#me').onclick = () => askWho();
+$('#size').onclick = () => store.set('big', document.documentElement.classList.toggle('big'));
+$('#repCancel').onclick = () => $('#repDlg').close();
+$('#repSend').onclick = () => { const x = $('#repText'), txt = x.value.trim(); if (!txt) { x.focus(); return; } act({action:'report',section:view.filter(Boolean).join(' '),text:txt,device:navigator.userAgent}); x.value = ''; $('#repDlg').close(); toast(ENDPOINT?'Sent to John. Thank you':'Kept on this device (preview)'); };
+document.documentElement.classList.toggle('big', store.get('big',false));
+history.replaceState({view},''); draw(); if (!me) askWho();
+sync(); addEventListener('online',sync); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync(); }); setInterval(()=>{ if(!document.hidden) sync(); },60000);
+}
+</script>
+</body>
+</html>
