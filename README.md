@@ -1,6 +1,6 @@
 # five-rings
 
-A small reading companion for Musashi's *The Book of Five Rings*, made for three readers.
+A small reading companion for Musashi's *The Book of Five Rings*, made for four readers.
 
 - `index.html`: the page. `content.js`: the guide text and terms.
 - `Code.gs`: source of the Google Apps Script that stores notes, read marks and problem reports in a private Google Sheet. The family code here is a placeholder; the real one lives only in the script and the family link.

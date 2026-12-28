@@ -93,7 +93,7 @@ footer{margin-top:54px;color:var(--soft);font-size:16px;border-top:1px solid #ff
 {
 /* ---------- settings ---------- */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyGBgiZNtw3Ort24L4Wnc1cOOu7AGhp36rk4MdXQidyHhzjQ_IJWN5GiUSywQmi8FvHMA/exec';  // Apps Script /exec address. Empty = preview: notes stay on this device.
-const READERS = ['Will','Courtney','Cass'];
+const READERS = ['Will','Caress','Courtney','Cass'];
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -124,14 +124,14 @@ const sync = async () => {
   if (!ENDPOINT || busy) return; busy = true;
   const before = JSON.stringify(data), was = problem;
   try {
-    let st;
+    let st, held = false;
     while (queue.length) {
       st = await call(queue[0]);
-      if (!st.ok) { if (['code'].includes(st.error)) throw st; queue.shift(); st = null; toast('One change could not be saved'); } else queue.shift();
+      if (!st.ok) { if (['code'].includes(st.error)) throw st; if (st.error === 'who') { st = null; held = true; break; } queue.shift(); st = null; toast('One change could not be saved'); } else queue.shift();
       save();
     }
     st = st || await call({action:'state'}); if (!st.ok) throw st;
-    data = queue.reduce(apply, {notes:st.notes, marks:st.marks}); problem = ''; save();
+    data = queue.reduce(apply, {notes:st.notes, marks:st.marks}); problem = held ? 'Your notes are safe on this phone. The others will see them after a small update from John.' : ''; save();
   } catch (e) { problem = e && e.error === 'code' ? 'This link is missing its family code. Open the full link John sent.' : 'Offline for now. Your notes are kept on this phone and will send later.'; }
   busy = false; banner();
   if ((JSON.stringify(data) !== before || was !== problem) && !/TEXTAREA/.test(document.activeElement.tagName)) draw(true);
@@ -140,7 +140,7 @@ const banner = () => { const b = $('#banner'), m = ENDPOINT ? problem : 'Preview
 
 /* ---------- pieces ---------- */
 const read = (who,id) => data.marks.some(m => m.who === who && m.section === id);
-const firsts = id => READERS.filter(r => read(r,id)).map(r => r[0] + (r === 'Courtney' ? 'o' : r === 'Cass' ? 'a' : '')).join(' ');
+const firsts = id => READERS.filter(r => read(r,id)).map(r => ({Will:'W',Caress:'Cr',Courtney:'Co',Cass:'Cs'})[r]).join(' ');
 const nextFor = () => ALL.find(s => !read(me,s.id)) || ALL[ALL.length-1];
 const order = l => [...l].sort((a,b) => (b.who === 'Will') - (a.who === 'Will') || String(a.at).localeCompare(b.at));
 const noteHTML = (n,link) => `<div class="note${n.who==='Will'?' dad':''}"><b>${esc(n.who)}</b><span class="meta">${esc(when(n.at))}</span>${link&&byId[n.section]?`<br><button class="txt" data-go="section" data-id="${esc(n.section)}">${esc(byId[n.section].h)}</button>`:''}<p>${esc(n.text)}</p>${n.who===me&&!link?`<button class="txt" data-del="${esc(n.id)}">Remove</button>`:''}</div>`;
@@ -156,7 +156,7 @@ const rings = () => `<svg class="rings" viewBox="0 0 600 356" role="group" aria-
 /* ---------- views ---------- */
 const V = {
 home(){ const n = nextFor(), recent = [...data.notes].sort((a,b)=>String(b.at).localeCompare(a.at)).slice(0,3);
- return `<header class="hero"><p class="hi">hi ${esc((me||'there').toLowerCase())}, this is</p><h1>five rings</h1><p class="sub">A companion for reading Musashi's book together: Will, Courtney and Cass.</p></header>${rings()}
+ return `<header class="hero"><p class="hi">hi ${esc((me||'there').toLowerCase())}, this is</p><h1>five rings</h1><p class="sub">A companion for reading Musashi's book together: Will, Caress, Courtney and Cass.</p></header>${rings()}
  <section class="bar"><h2>pick up here</h2><button class="next" data-go="section" data-id="${n.id}"><small>${esc(n.b.name)}</small><span>${esc(n.h)}</span></button>
  ${n.b.id==='start'?'':'<div class="row"><button data-go="book" data-id="start">Before you begin</button></div>'}</section>
  <section class="bar"><h2>lately</h2>${recent.length?recent.map(x=>noteHTML(x,true)).join(''):'<p>No notes yet. The first one is the hardest. Answer any question, in one line if you like.</p>'}</section>
@@ -177,7 +177,7 @@ section(id){ const s = byId[id]||ALL[0], i = ALL.findIndex(x=>x.id===s.id), p = 
  <div class="row" style="margin-top:22px">${read(me,s.id)?`<span class="meta">You have read this one.</span>`:`<button data-mark="${s.id}">Mark as read</button>`}</div>
  <div class="pager">${p?`<button data-go="section" data-id="${p.id}">Previous</button>`:'<span></span>'}${n?`<button data-go="section" data-id="${n.id}">Next</button>`:'<span></span>'}</div>${foot}`; },
 together(){ const list = [...data.notes].sort((a,b)=>String(b.at).localeCompare(a.at));
- return `<header class="head"><h1>together</h1><p style="margin-top:14px">Everything the three of you have written, newest first.</p></header>
+ return `<header class="head"><h1>together</h1><p style="margin-top:14px">Everything the four of you have written, newest first.</p></header>
  <section class="bar"><h2>where everyone is</h2>${READERS.map(r=>`<p style="margin:0 0 6px"><b style="font-weight:500">${r}</b> <span class="meta">${ALL.filter(s=>read(r,s.id)).length} of ${ALL.length} sections</span></p>`).join('')}</section>
  <section class="bar"><h2>notes</h2>${list.length?list.map(x=>noteHTML(x,true)).join(''):'<p>Nothing yet.</p>'}</section>${foot}`; },
 about(){ const c = k => ALL.filter(s=>s.tr&&s.tr[0]===k);

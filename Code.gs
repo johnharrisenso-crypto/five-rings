@@ -1,5 +1,5 @@
 /**
- * Five Rings guide endpoint, version 1 (2026-12-27).
+ * Five Rings guide endpoint, version 2 (2026-12-27: Caress added).
  * Stores the notes, "read" marks and problem reports from the reading guide.
  * It makes its own Google Sheet, "Five Rings guide data", the first time it runs.
  *
@@ -10,14 +10,14 @@
  * page or repo. Anyone with the full family link can read and write notes, so share it only with them.
  */
 var FAMILY_CODE = "__CODE__";
-var WHO = ["Will", "Courtney", "Cass"];
+var WHO = ["Will", "Caress", "Courtney", "Cass"];
 var TABS = {
   Notes: ["ID", "At", "Who", "Section", "Text", "Removed"],
   Marks: ["ID", "At", "Who", "Section"],
   Reports: ["ID", "At", "Who", "Where", "Text", "Device", "Status"]
 };
 
-function doGet() { return out({ ok: true, app: "Five Rings guide", version: 1 }); }
+function doGet() { return out({ ok: true, app: "Five Rings guide", version: 2 }); }
 function doPost(e) {
   try {
     var p = JSON.parse((e && e.postData && e.postData.contents) || "{}");
